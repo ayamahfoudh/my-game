@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my game</title>
+    <style>
+     * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background: url(image/game.jpeg)    center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+.card {
+  background: #f8f9ff;
+  width: 95%; max-width: 750px;
+  border-radius: 15px;
+  text-align: center;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.4);
+  padding-bottom: 35px;
+}
+.header {
+  background: #6a6a9b;
+  color: #fff;
+  padding:25px;
+  font-size: 36px;
+  font-weight: bold;
+}
+input {
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  width: 300px;
+}
+button {
+  padding: 16px 26px;
+  font-size: 18px;
+  }
+ .subtitle {
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+.row {
+    margin-top: 20px;
+}
+#message{
+    margin-top: 20px;
+}
+#tentatives{
+    margin-top: 20px;
+}
+
+.btn-new{
+    margin-top: 20px; 
+}
+
+    </style>
+</head>
+<body>
+   <div class="card">
+    <div class="header">🏆 Deviner le nombre !</div>
+    <p class="subtitle">Trouvez le nombre mystère entre 1 et 100.</p>
+
+    <div class="row">
+      <input type="number" id="guess" placeholder="Votre proposition...">
+      <button class="btn-verifier" onclick="verifier()">Vérifier</button>
+    </div>
+
+    <div id="message">Bonne chance !</div>
+    <p id="tentatives">📊 Tentatives : 0</p>
+    <button class="btn-new" onclick="nouvellePartie()">🔄 Nouvelle partie</button>
+  </div>
+
+    </div>
+    <script>
+  let secret = Math.floor(Math.random() * 100) + 1;
+  let essais = 0;
+
+  function verifier() {
+    let n = parseInt(document.getElementById("guess").value);
+    let msg = document.getElementById("message");
+
+    essais++;
+    document.getElementById("tentatives").textContent = "📊 Tentatives : " + essais;
+
+    if (n === secret) msg.textContent = "🎉 Bravo ! C'est " + secret + " !";
+     else if (n < secret) msg.textContent = "⬇️ C'est moins !";
+    else msg.textContent = "⬆️ C'est plus !";
+    }
+
+  function nouvellePartie() {
+    secret = Math.floor(Math.random() * 100) + 1;
+    essais = 0;
+    document.getElementById("tentatives").textContent = "📊 Tentatives : 0";
+    document.getElementById("message").textContent = "Bonne chance !";
+    document.getElementById("guess").value = "";
+  }
+    </script>
+</body>
+</html>
